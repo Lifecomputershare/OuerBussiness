@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+## WebsiteForBusiness CMS
 
-## Getting Started
+Headless, WordPress-like CMS for an IT services company, built with:
 
-First, run the development server:
+- Next.js App Router (no TypeScript)
+- MongoDB + Mongoose
+- Tailwind CSS
+- JWT auth + role-based admin
+- Cloudinary media storage
+
+### Requirements
+
+Create a `.env.local` file in the project root with at least:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+MONGODB_URI="your-mongodb-atlas-connection-string"
+MONGODB_DB_NAME="websiteforbusiness"
+
+JWT_SECRET="a-long-random-secret"
+JWT_EXPIRES_IN="7d"
+
+ADMIN_EMAIL="admin@example.com"
+ADMIN_PASSWORD="change-this-password"
+
+CLOUDINARY_CLOUD_NAME="your-cloud-name"
+CLOUDINARY_API_KEY="your-api-key"
+CLOUDINARY_API_SECRET="your-api-secret"
+
+NEXT_PUBLIC_SITE_URL="https://your-production-domain.com"
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+On first successful login, an admin user is seeded from `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev     # start dev server on http://localhost:3000
+npm run lint    # eslint
+npm run build   # production build
+npm start       # run built app
+```
 
-## Learn More
+### Running locally
 
-To learn more about Next.js, take a look at the following resources:
+1. Install dependencies and create `.env.local`.
+2. Run `npm run dev`.
+3. Open `http://localhost:3000`.
+4. Visit `http://localhost:3000/admin/login` and sign in with the seeded admin.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Admin CMS
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `/admin/pages` – list pages, open visual page builder with live preview
+- `/admin/theme` – manage global colors, fonts, and layout mode
+- `/admin/media` – upload and manage media stored in Cloudinary
+- `/admin/content` – overview of services, portfolio items, testimonials
 
-## Deploy on Vercel
+### Branch strategy (GitHub)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `main` – production-ready code deployed to Vercel
+- `dev` – integration branch for new features
+- Use feature branches like `feature/page-builder` and open pull requests into `dev`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Deployment (Vercel)
+
+1. Push this project to a GitHub repository.
+2. Create a new Vercel project and import the repo.
+3. Configure the environment variables from `.env.local` in Vercel.
+4. Set the production branch to `main`.
+
+The app is ISR-enabled with `revalidate = 60` for marketing pages and exposes `/sitemap.xml` for SEO.
